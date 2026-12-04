@@ -74,7 +74,21 @@
 
   .league { margin-top: 44px; }
   .league:first-of-type { margin-top: 0; }
-  .league .prose { margin-top: 22px; }
+  .league-top { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .league-top { grid-template-columns: 1fr; } }
+  figure { margin: 0; }
+  figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; }
+  .hero-art { position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); width: min(42vw, 620px); opacity: .9; }
+  @media (max-width: 1000px) { .hero-art { display: none; } }
+  /* long report text sits behind a native dropdown */
+  details.more { margin-top: 18px; border: 1px solid var(--line); background: var(--paper); }
+  details.more summary { cursor: pointer; padding: 12px 16px; font: 600 16px/1.3 var(--display); letter-spacing: .03em; color: var(--navy); }
+  details.more summary:hover { background: var(--tint); }
+  details.more[open] summary { border-bottom: 1px solid var(--line); }
+  details.more .prose { padding: 18px 16px 6px; }
   .tag { display: inline-block; font: 700 13px/1 var(--display); letter-spacing: .14em; background: var(--navy); color: #fff; padding: 6px 10px; border-radius: 3px; margin-bottom: 10px; }
 
   .versus { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 18px; }
@@ -138,6 +152,12 @@
 </nav>
 
 <header class="hero" id="top">
+  <svg class="hero-art" viewBox="0 0 600 400" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"><path d="M120 300C160 220 200 200 250 120" stroke-dasharray="2 12"/><path d="M250 300V190l110-70"/><path d="M380 300C380 240 440 220 500 150" stroke-dasharray="2 12"/></g>
+<g fill="none" stroke="#f5b301" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M360 120l-22 2M360 120l-8 20M250 120l-16 14M250 120l4 22M500 150l-22 2M500 150l-6 21"/></g>
+<g fill="none" stroke="#fff" stroke-width="4"><circle cx="120" cy="318" r="18"/><circle cx="250" cy="318" r="18"/><circle cx="380" cy="318" r="18"/><circle cx="315" cy="360" r="18" stroke="#f5b301"/></g>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity=".8"><path d="M150 70l26 26M176 70l-26 26M300 50l26 26M326 50l-26 26M440 80l26 26M466 80l-26 26M560 230l26 26M586 230l-26 26"/></g>
+</svg>
   <div class="wrap">
     <div class="eyebrow">Emerging Technology Report &middot; BUS 237</div>
     <h1>How AI is Changing Professional Sports</h1>
@@ -174,23 +194,44 @@
     <div class="league">
       <span class="tag">NFL</span>
       <h3>Four ways AI is on the field</h3>
+      <div class="league-top"><figure><svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a football field seen from above, with player positions and their tracked running paths">
+<rect width="400" height="300" fill="#1f6b3a"/>
+<g stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M40 0v300M120 0v300M200 0v300M280 0v300M360 0v300"/></g>
+<g stroke="#fff" stroke-opacity=".4" stroke-width="2"><path d="M80 95v10M160 95v10M240 95v10M320 95v10M80 195v10M160 195v10M240 195v10M320 195v10"/></g>
+<g fill="#fff" fill-opacity=".5" font-family="Bahnschrift,Arial Narrow,sans-serif" font-size="20" font-weight="700" text-anchor="middle"><text x="120" y="282">30</text><text x="200" y="282">40</text><text x="280" y="282">50</text></g>
+<g fill="none" stroke="#f5b301" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"><path d="M150 60C200 55 250 40 330 70"/><path d="M150 120C210 120 240 150 300 135"/><path d="M130 150C180 160 230 200 340 180"/><path d="M150 230C210 235 250 215 310 240"/></g>
+<g fill="#f5b301" stroke="#0a2540" stroke-width="2"><circle cx="150" cy="60" r="9"/><circle cx="150" cy="120" r="9"/><circle cx="130" cy="150" r="9"/><circle cx="150" cy="180" r="9"/><circle cx="150" cy="230" r="9"/></g>
+<g fill="#fff" stroke="#0a2540" stroke-width="2"><circle cx="215" cy="75" r="9"/><circle cx="205" cy="130" r="9"/><circle cx="210" cy="180" r="9"/><circle cx="250" cy="225" r="9"/><circle cx="290" cy="150" r="9"/></g>
+</svg><figcaption>Illustration: every player's position and path is tracked on each play.</figcaption></figure><div>
       <div class="grid">
         <div class="card"><h3>Next Gen Stats</h3><p>Tracks speed, movement and position to rate players beyond the box score.</p></div>
         <div class="card"><h3>Digital Athlete</h3><p>Flags injury risk from player movement and training load.</p></div>
         <div class="card"><h3>Hawk-Eye first downs</h3><p>Cameras measure the line to gain. Referees still make the final call.</p></div>
         <div class="card"><h3>Ask NFL IQ</h3><p>An AI chatbot that answers fan questions on players, teams and stats.</p></div>
       </div>
-      <div class="prose">
+      </div></div>
+      <details class="more"><summary>Read the full report section</summary><div class="prose">
         <p>The National Football League (NFL) uses artificial intelligence (AI) to help players perform better, make coaching decisions, keep players safe, and improve the fan experience. One example is NFL Next Gen Stats, which tracks players' speed, movements, and where they are on the field. According to <a href="#ref-aws">Amazon Web Services</a>, the NFL collects over 500 million data points every season. AI can also look at different running plays and blocking, which helps teams see how good players are besides just looking at their stats (<a href="#ref-malloy">Malloy, 2026</a>).</p>
         <p>AI is also being used to help prevent injuries. The NFL uses a system called Digital Athlete, which looks at player movements and how much they are training to help find possible injury risks. This helps teams make better decisions about practices and keeping players healthy (<a href="#ref-dubow">Dubow, 2025</a>). Microsoft also has technology that helps coaches look at information during games so they can make quicker decisions (<a href="#ref-microsoft">Microsoft, n.d.</a>).</p>
         <p>Technology is being used to help referees make calls during games. In 2025, the NFL started using Sony's Hawk-Eye system, which uses cameras to determine whether a team gained a first down. This makes measuring first downs faster and more accurate, but referees still make the final calls (<a href="#ref-nfl25">National Football League, 2025</a>). The NFL also launched Ask NFL IQ, an AI chatbot where fans can ask questions about players, teams, and stats (<a href="#ref-nfl26">National Football League, 2026</a>).</p>
         <p>For the business side of things, AI can help NFL teams make better decisions, save money from injuries, and make the game more enjoyable for fans. However, this technology can be expensive, and teams need to make sure the information is correct and kept private. In the future, AI will probably become a bigger part of how NFL teams run things.</p>
-      </div>
+      </div></details>
     </div>
 
     <div class="league">
       <span class="tag">SOCCER</span>
       <h3>Offside calls in seconds</h3>
+      <div class="league-top"><figure><svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a soccer pitch seen from above, with a dashed offside line drawn through the last defender and an attacker just beyond it">
+<rect width="400" height="300" fill="#1f6b3a"/>
+<g fill="#fff" fill-opacity=".06"><rect x="0" width="50" height="300"/><rect x="100" width="50" height="300"/><rect x="200" width="50" height="300"/><rect x="300" width="50" height="300"/></g>
+<g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"><rect x="10" y="10" width="380" height="280"/><rect x="290" y="70" width="100" height="160"/><rect x="350" y="115" width="40" height="70"/><path d="M290 120a40 40 0 0 0 0 60"/></g>
+<path d="M258 0v300" stroke="#f5b301" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="250" y="28" fill="#f5b301" font-family="Bahnschrift,Arial Narrow,sans-serif" font-size="15" font-weight="700" text-anchor="end" letter-spacing="1">OFFSIDE LINE</text>
+<g fill="#fff" stroke="#0a2540" stroke-width="2"><circle cx="250" cy="95" r="9"/><circle cx="235" cy="160" r="9"/><circle cx="245" cy="225" r="9"/><circle cx="372" cy="150" r="9"/></g>
+<g fill="#f5b301" stroke="#0a2540" stroke-width="2"><circle cx="268" cy="130" r="9"/><circle cx="150" cy="190" r="9"/></g>
+<path d="M160 186L255 136" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 5"/>
+<circle cx="165" cy="183" r="5" fill="#fff" stroke="#0a2540" stroke-width="1.5"/><circle cx="165" cy="183" r="11" fill="none" stroke="#fff" stroke-opacity=".7"/>
+</svg><figcaption>Illustration: cameras and a ball sensor fix the moment of the kick, then draw the line.</figcaption></figure><div>
       <div class="versus">
         <div><span class="step">Before</span><b>Up to 5 min</b><p>Manual reviews with hand-drawn lines that fans found hard to trust.</p></div>
         <div class="now"><span class="step" style="color:#f5b301">Now</span><b>Seconds</b><p>Tracking cameras and a sensor in the ball find the exact moment of the kick.</p></div>
@@ -200,23 +241,36 @@
         <div class="card"><h3>Beyond offsides</h3><p>AI helps clubs find talent, warn of injury and plan against opponents.</p></div>
         <div class="card"><h3>Still human</h3><p>The system only measures position. Officials still make the final decision.</p></div>
       </div>
-      <div class="prose">
+      </div></div>
+      <details class="more"><summary>Read the full report section</summary><div class="prose">
         <p>With the introduction of AI, soccer has moved from slow, manual offside checks to automated systems. Before automation, tight offside reviews could take up to five minutes, and the lines drawn on screen were hard for fans to trust. Now tracking cameras and a sensor in the ball can identify the exact moment the ball is kicked and draw an offside line in seconds. At the 2026 World Cup, clear offsides were sent directly to officials on the field, and every player was scanned to improve accuracy (<a href="#ref-fifa">FIFA, 2026</a>). The Premier League also adopted a similar system in 2025 to speed up reviews (<a href="#ref-espn">ESPN, 2025</a>). The system still has limits, as it measures position only, and the human officials must still make the final decisions.</p>
         <p>AI technology allows for fair, trusted decision making for everyone. Faster reviews also mean fewer stoppages and a better viewing experience. However, AI implementation is expensive. Most leagues can't afford a sensor in the ball, so they use a cheaper camera-only version (<a href="#ref-espn">ESPN, 2025</a>). FIFA also used AI to give all World Cup teams equal access to match analysis, regardless of resources (<a href="#ref-fifa">FIFA, 2026</a>). Beyond officiating, AI helps with scouting and recruitment, injury prevention, tactics and decision making, and fan and broadcast experiences.</p>
-      </div>
+      </div></details>
     </div>
 
     <div class="league">
       <span class="tag">NHL</span>
       <h3>Smarter analysis and pricing</h3>
+      <div class="league-top"><figure><svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a hockey offensive zone seen from above, with shot locations shown as dots that grow larger closer to the net">
+<rect width="400" height="300" fill="#eaf3fa"/>
+<path d="M0 10h330a60 60 0 0 1 60 60v160a60 60 0 0 1-60 60H0" fill="#fff" stroke="#0a2540" stroke-width="3"/>
+<path d="M70 12v276" stroke="#1d5fbf" stroke-width="8"/>
+<path d="M340 22v256" stroke="#c8202f" stroke-width="3"/>
+<g fill="none" stroke="#c8202f" stroke-width="2"><circle cx="270" cy="85" r="34"/><circle cx="270" cy="215" r="34"/></g>
+<g fill="#c8202f"><circle cx="270" cy="85" r="4"/><circle cx="270" cy="215" r="4"/></g>
+<path d="M340 128a22 22 0 0 0 0 44z" fill="#bfe0f5" stroke="#c8202f" stroke-width="2"/>
+<rect x="340" y="136" width="14" height="28" fill="none" stroke="#0a2540" stroke-width="2"/>
+<g fill="#f5b301" stroke="#0a2540" stroke-width="1.5"><circle cx="120" cy="80" r="5" fill-opacity=".45"/><circle cx="150" cy="220" r="6" fill-opacity=".5"/><circle cx="180" cy="140" r="8" fill-opacity=".6"/><circle cx="225" cy="60" r="7" fill-opacity=".55"/><circle cx="235" cy="235" r="8" fill-opacity=".6"/><circle cx="250" cy="150" r="13" fill-opacity=".8"/><circle cx="295" cy="120" r="16" fill-opacity=".9"/><circle cx="305" cy="175" r="19"/></g>
+</svg><figcaption>Illustration: each shot is rated. Bigger dot, better chance of a goal.</figcaption></figure><div>
       <div class="grid">
         <div class="card"><h3>EDGE IQ Opportunity Analysis</h3><p>Built with AWS. It combines live tracking with past games to rate every shot, using shot location, puck movement and goalie position to estimate the chance of a goal.</p></div>
         <div class="card"><h3>Dallas Stars ticket pricing</h3><p>An AI system that reads availability and market prices lets the club make ticket-pricing decisions <strong>5x faster</strong>.</p></div>
       </div>
-      <div class="prose">
+      </div></div>
+      <details class="more"><summary>Read the full report section</summary><div class="prose">
         <p>The National Hockey League (NHL) uses artificial intelligence (AI) to improve game analysis and business operations. One example is NHL EDGE IQ's Opportunity Analysis, developed in partnership with Amazon Web Services (AWS). This system combines real-time player and puck tracking data with historical game statistics to estimate the chances of a shot resulting in a goal. It considers factors such as shot location, puck movement, and goaltender positioning. This technology provides broadcasters and viewers with a better understanding of scoring chances while also giving teams and coaches more information to evaluate plays (<a href="#ref-entin">Entin, 2023</a>).</p>
         <p>AI is also being implemented in the NHL's business operations. For example, the Dallas Stars developed an AI-powered ticket-pricing system that analyzes ticket availability and market prices to recommend adjustments to pricing. According to the organization, this ticket-pricing system made implementing pricing decisions five times faster. This demonstrates how AI can help sports organizations improve operational efficiency, respond to market conditions, and make more educated business decisions (<a href="#ref-heika">Heika, 2024</a>).</p>
-      </div>
+      </div></details>
     </div>
   </div>
 </section>
@@ -225,12 +279,13 @@
   <div class="wrap">
     <div class="eyebrow">Relevance for business managers</div>
     <h2>Benefits for managers</h2>
-    <p class="intro">For managers, the main benefit of AI is that it turns huge, often hard to decipher amounts of data into decisions that can be quickly acted on. On the sporting side, this could manifest with protecting players. The NFL's Digital Athlete, built with Amazon Web Services, draws on video and data from training, practices, and games to estimate injury risk (<a href="#ref-aws">Amazon Web Services, n.d.</a>). On the business side, the Indiana Fever rely on AI to sort fans into segments and send them offers in the moment (<a href="#ref-pwc">PwC, 2026</a>). Behind the scenes, <a href="#ref-deloitte">Deloitte (2026)</a> describes AI taking over repetitive work like finance entries and season ticket renewal outreach, freeing staff for work that needs human judgement.</p>
+    <p class="intro">AI turns huge, hard-to-read data into decisions managers can act on quickly.</p>
     <div class="grid">
       <div class="card"><h3>Healthier players</h3><p>Injury-risk estimates guide practice and workload decisions.</p><p class="cite"><a href="#ref-dubow">Dubow (2025)</a></p></div>
       <div class="card"><h3>Targeted fan offers</h3><p>The Indiana Fever sort fans into segments and send offers in the moment.</p><p class="cite"><a href="#ref-pwc">PwC (2026)</a></p></div>
       <div class="card"><h3>Less busywork</h3><p>Finance entries and season-ticket renewals are automated, freeing staff for judgement calls.</p><p class="cite"><a href="#ref-deloitte">Deloitte (2026)</a></p></div>
     </div>
+    <details class="more"><summary>Read the full report section</summary><div class="prose"><p>For managers, the main benefit of AI is that it turns huge, often hard to decipher amounts of data into decisions that can be quickly acted on. On the sporting side, this could manifest with protecting players. The NFL's Digital Athlete, built with Amazon Web Services, draws on video and data from training, practices, and games to estimate injury risk (<a href="#ref-aws">Amazon Web Services, n.d.</a>). On the business side, the Indiana Fever rely on AI to sort fans into segments and send them offers in the moment (<a href="#ref-pwc">PwC, 2026</a>). Behind the scenes, <a href="#ref-deloitte">Deloitte (2026)</a> describes AI taking over repetitive work like finance entries and season ticket renewal outreach, freeing staff for work that needs human judgement.</p></div></details>
   </div>
 </section>
 
@@ -238,13 +293,14 @@
   <div class="wrap">
     <div class="eyebrow">The other side</div>
     <h2>Issues and shortcomings</h2>
-    <p class="intro">AI also creates more problems that managers must handle. Ownership of player data is unclear: vendors, teams, leagues and players all could claim it, and <a href="#ref-silkin">Lewis Silkin (2026)</a> expects these disputes to intensify. Moreover, the technology has limits too. The <a href="#ref-asc">Australian Sports Commission (n.d.)</a> cautions that results could be unfair when training data does not reflect the people a system is used on, and it lists stress and anxiety from constant monitoring among the risks. Predictions are also only possibilities, so treating them as certain can still lead to bad calls. Without player trust and clear rules, these tools lose much of their value.</p>
+    <p class="intro">The same tools raise hard questions about ownership, fairness and the people being measured.</p>
     <div class="grid">
       <div class="card"><h3>Who owns the data?</h3><p>Vendors, teams, leagues and players can all claim it, and disputes are expected to grow.</p><p class="cite"><a href="#ref-silkin">Lewis Silkin (2026)</a></p></div>
       <div class="card"><h3>Biased results</h3><p>Outcomes can be unfair when training data does not reflect the people it is used on.</p><p class="cite"><a href="#ref-asc">Australian Sports Commission (n.d.)</a></p></div>
       <div class="card"><h3>Monitoring stress</h3><p>Constant tracking can raise stress and anxiety for athletes.</p><p class="cite"><a href="#ref-asc">Australian Sports Commission (n.d.)</a></p></div>
       <div class="card"><h3>Not certainties</h3><p>Predictions are only probabilities. Treating them as certain leads to bad calls.</p></div>
     </div>
+    <details class="more"><summary>Read the full report section</summary><div class="prose"><p>AI also creates more problems that managers must handle. Ownership of player data is unclear: vendors, teams, leagues and players all could claim it, and <a href="#ref-silkin">Lewis Silkin (2026)</a> expects these disputes to intensify. Moreover, the technology has limits too. The <a href="#ref-asc">Australian Sports Commission (n.d.)</a> cautions that results could be unfair when training data does not reflect the people a system is used on, and it lists stress and anxiety from constant monitoring among the risks. Predictions are also only possibilities, so treating them as certain can still lead to bad calls. Without player trust and clear rules, these tools lose much of their value.</p></div></details>
   </div>
 </section>
 
@@ -259,10 +315,10 @@
       <li><h3>Long term</h3><p>A normal part of how every team operates.</p></li>
     </ol>
 
-    <div class="prose">
+    <details class="more"><summary>Read the full report section</summary><div class="prose">
       <p>For now, AI in sports is mostly used by the biggest leagues and the teams with the most money, but that will likely change over the next few years. According to a 2026 report from the consulting firm Deloitte, sports organizations are moving past testing AI and starting to use it across their entire business. <a href="#ref-deloitte">Deloitte (2026)</a> expects the next wave to begin behind the scenes, in areas like finance and season ticket renewals, before moving into things like AI "digital twin" opponents that teams can practise against.</p>
       <p>Some teams are not waiting that long. A report from PwC, another major consulting firm, points to the Oakland Ballers, a professional baseball team that let AI make most of its game day decisions, including lineups and substitutions. HamKam FC, a soccer club in Norway, tried something similar with an AI head coach, and the Australian Open is even using AI to create live commentary (<a href="#ref-pwc">PwC, 2026</a>). If experiments like these keep working, we think AI will eventually become a normal part of how every team operates, not just the biggest ones.</p>
-    </div>
+    </div></details>
 
     <h2 id="barriers" style="margin-top:48px">Barriers to adoption</h2>
     <div class="grid">
@@ -270,10 +326,10 @@
       <div class="card"><h3>Staff training</h3><p>People need time and training before they can really use the tools.</p></div>
       <div class="card"><h3>Rich versus poor</h3><p>Wealthier teams can afford better technology, which could give them an unfair edge.</p></div>
     </div>
-    <div class="prose" style="margin-top:22px">
+    <details class="more"><summary>Read the full report section</summary><div class="prose">
       <p>It is also not always clear who should take the blame when an AI makes a bad call, and teams collect a lot of personal data on their players, so privacy needs to be protected. Most importantly, a big part of why people love sports is the human side, and relying too much on AI could take some of that away. This is why <a href="#ref-pwc">PwC (2026)</a> believes AI will always need human oversight.</p>
       <p class="cite">Sources: <a href="#ref-deloitte">Deloitte (2026)</a>; <a href="#ref-pwc">PwC (2026)</a></p>
-    </div>
+    </div></details>
     <blockquote>The future of AI in sports looks less like robots running teams and more like smarter tools that help coaches and managers make better decisions.</blockquote>
   </div>
 </section>
