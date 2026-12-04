@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI is Changing Professional Sports | BUS 237 Group 4</title>
+<meta name="description" content="BUS 237 emerging technology report: how artificial intelligence is changing professional sports, on the field and in the front office.">
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-2: #123a63;
+    --ink: #16202b;
+    --muted: #556270;
+    --line: #dbe2ea;
+    --paper: #ffffff;
+    --tint: #f3f6f9;
+    --accent: #f5b301;
+    --display: Bahnschrift, "DIN Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font: 17px/1.65 var(--body); color: var(--ink); background: var(--paper); }
+  a { color: #0b5cad; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 20; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: var(--navy); border-bottom: 3px solid var(--accent); }
+  nav .wrap { display: flex; gap: 4px 18px; flex-wrap: wrap; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+  nav a { color: #fff; text-decoration: none; font: 600 14px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
+  nav a:hover { color: var(--accent); }
+  nav .brand { color: var(--accent); margin-right: auto; }
+
+  /* hero: yard lines drawn with gradients */
+  header.hero {
+    color: #fff; padding: 88px 0 72px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 118px, rgba(255,255,255,.07) 118px 120px),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+  }
+  .eyebrow { font: 600 14px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 700 clamp(40px, 7vw, 76px)/1.02 var(--display); letter-spacing: .01em; text-transform: uppercase; margin: 14px 0 18px; max-width: 14ch; }
+  .hero p.lede { font-size: 20px; max-width: 56ch; color: #dfe8f1; margin: 0 0 26px; }
+  .byline { font-size: 14.5px; color: #b9c8d8; border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; max-width: 64ch; }
+
+  /* sections */
+  section { padding: 68px 0; }
+  section.tint { background: var(--tint); }
+  h2 { font: 700 clamp(28px, 4vw, 40px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 6px 0 14px; color: var(--navy); }
+  h3 { font: 700 22px/1.25 var(--display); letter-spacing: .02em; margin: 0 0 6px; color: var(--navy); }
+  .intro { max-width: 68ch; color: var(--ink); margin: 0 0 28px; }
+  .cite { font-size: 13.5px; color: var(--muted); }
+  .cite a { color: inherit; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 20px; }
+  .card p { margin: 0 0 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .step { font: 700 13px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #8a6400; margin-bottom: 8px; display: block; }
+
+  .stat { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: 6px; padding: 24px 26px; margin-top: 22px; }
+  .stat b { font: 700 clamp(44px, 8vw, 68px)/1 var(--display); color: var(--accent); }
+  .stat span { max-width: 44ch; }
+  .stat .cite, .stat .cite a { color: #b9c8d8; }
+
+  .league { margin-top: 44px; }
+  .league:first-of-type { margin-top: 0; }
+  .tag { display: inline-block; font: 700 13px/1 var(--display); letter-spacing: .14em; background: var(--navy); color: #fff; padding: 6px 10px; border-radius: 3px; margin-bottom: 10px; }
+
+  .versus { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 18px; }
+  .versus div { border-radius: 6px; padding: 22px; border: 1px solid var(--line); background: var(--paper); }
+  .versus .now { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .versus b { display: block; font: 700 44px/1 var(--display); margin: 6px 0 8px; }
+  .versus .now b { color: var(--accent); }
+  .versus p { margin: 0; }
+
+  ol.timeline { list-style: none; margin: 0 0 30px; padding: 0; counter-reset: t; border-left: 3px solid var(--navy); }
+  ol.timeline li { counter-increment: t; position: relative; padding: 0 0 22px 34px; }
+  ol.timeline li:last-child { padding-bottom: 0; }
+  ol.timeline li::before { content: counter(t); position: absolute; left: -16px; top: 0; width: 29px; height: 29px; border-radius: 50%; background: var(--accent); color: var(--navy); font: 700 15px/29px var(--display); text-align: center; }
+  ol.timeline p { margin: 0; }
+
+  .prose { max-width: 68ch; }
+  blockquote { margin: 30px 0 0; padding: 26px 28px; background: var(--navy); color: #fff; font: 600 24px/1.35 var(--display); }
+
+  ol.takeaways { padding-left: 22px; max-width: 68ch; }
+  ol.takeaways li { margin-bottom: 10px; }
+  ul.links { padding-left: 20px; }
+  ul.links li { margin-bottom: 10px; }
+  .refs p { padding-left: 2em; text-indent: -2em; margin: 0 0 12px; font-size: 15px; overflow-wrap: anywhere; }
+
+  footer { background: var(--navy); color: #cdd9e5; padding: 40px 0; font-size: 15px; }
+  footer strong { color: #fff; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">AI in Pro Sports</a>
+    <a href="#overview">Overview</a>
+    <a href="#examples">Who's using it</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#issues">Issues</a>
+    <a href="#future">Future</a>
+    <a href="#reading">Further reading</a>
+    <a href="#references">References</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Emerging Technology Report &middot; BUS 237</div>
+    <h1>How AI is Changing Professional Sports</h1>
+    <p class="lede">Cameras, sensors and software now sit behind the calls referees make, the players coaches pick, and the prices fans pay. Here is what the technology does, who is using it, and what it means for the people who manage teams.</p>
+    <div class="byline">Julian Jeram, Jaden Fodchuk, Gurshan Mahil, Liam Hubbard and Sepehr Mohammadjafaryvahed<br>Tutorial D102 &middot; Group 4 &middot; TA: Sahej Chilana &middot; Simon Fraser University</div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="eyebrow">Overview</div>
+    <h2>What AI in sports actually does</h2>
+    <p class="intro">Strip away the buzzwords and AI in sports is a three-step loop. Teams and leagues collect far more information than a person could ever read, software finds the patterns in it, and people act on what it finds.</p>
+    <div class="grid">
+      <div class="card"><span class="step">Step 1</span><h3>Capture</h3><p>Cameras and sensors track every player and the ball.</p></div>
+      <div class="card"><span class="step">Step 2</span><h3>Analyze</h3><p>AI finds patterns that people could not spot by hand.</p></div>
+      <div class="card"><span class="step">Step 3</span><h3>Decide</h3><p>Coaches, referees and managers act on the results.</p></div>
+    </div>
+    <div class="stat">
+      <b>500M+</b>
+      <span>data points collected by the NFL every season.<br><span class="cite">Source: <a href="#ref-aws">Amazon Web Services (n.d.)</a></span></span>
+    </div>
+  </div>
+</section>
+
+<section id="examples" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Who's using it</div>
+    <h2>Three leagues, three approaches</h2>
+    <p class="intro">AI is already at work in football, soccer and hockey, both on the field and in the front office.</p>
+
+    <div class="league">
+      <span class="tag">NFL</span>
+      <h3>Four ways AI is on the field</h3>
+      <div class="grid">
+        <div class="card"><h3>Next Gen Stats</h3><p>Tracks speed, movement and position to rate players beyond the box score.</p></div>
+        <div class="card"><h3>Digital Athlete</h3><p>Flags injury risk from player movement and training load.</p></div>
+        <div class="card"><h3>Hawk-Eye first downs</h3><p>Cameras measure the line to gain. Referees still make the final call.</p></div>
+        <div class="card"><h3>Ask NFL IQ</h3><p>An AI chatbot that answers fan questions on players, teams and stats.</p></div>
+      </div>
+      <p class="cite">Sources: <a href="#ref-malloy">Malloy (2026)</a>; <a href="#ref-dubow">Dubow (2025)</a>; <a href="#ref-nfl25">National Football League (2025</a>, <a href="#ref-nfl26">2026)</a></p>
+    </div>
+
+    <div class="league">
+      <span class="tag">SOCCER</span>
+      <h3>Offside calls in seconds</h3>
+      <div class="versus">
+        <div><span class="step">Before</span><b>Up to 5 min</b><p>Manual reviews with hand-drawn lines that fans found hard to trust.</p></div>
+        <div class="now"><span class="step" style="color:#f5b301">Now</span><b>Seconds</b><p>Tracking cameras and a sensor in the ball find the exact moment of the kick.</p></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>World Cup 2026</h3><p>Clear offsides are sent straight to on-field officials. 3D scans improve calls and fan replays.</p></div>
+        <div class="card"><h3>Beyond offsides</h3><p>AI helps clubs find talent, warn of injury and plan against opponents.</p></div>
+        <div class="card"><h3>Still human</h3><p>The system only measures position. Officials still make the final decision.</p></div>
+      </div>
+      <p class="cite">Sources: <a href="#ref-fifa">FIFA (2026)</a>; <a href="#ref-espn">ESPN (2025)</a></p>
+    </div>
+
+    <div class="league">
+      <span class="tag">NHL</span>
+      <h3>Smarter analysis and pricing</h3>
+      <div class="grid">
+        <div class="card"><h3>EDGE IQ Opportunity Analysis</h3><p>Built with AWS. It combines live tracking with past games to rate every shot, using shot location, puck movement and goalie position to estimate the chance of a goal.</p></div>
+        <div class="card"><h3>Dallas Stars ticket pricing</h3><p>An AI system that reads availability and market prices lets the club make ticket-pricing decisions <strong>5x faster</strong>.</p></div>
+      </div>
+      <p class="cite">Sources: <a href="#ref-entin">Entin (2023)</a>; <a href="#ref-heika">Heika (2024)</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="wrap">
+    <div class="eyebrow">Relevance for business managers</div>
+    <h2>Benefits for managers</h2>
+    <p class="intro">AI turns huge, hard-to-read data into decisions managers can act on quickly.</p>
+    <div class="grid">
+      <div class="card"><h3>Healthier players</h3><p>Injury-risk estimates guide practice and workload decisions.</p><p class="cite"><a href="#ref-dubow">Dubow (2025)</a></p></div>
+      <div class="card"><h3>Targeted fan offers</h3><p>The Indiana Fever sort fans into segments and send offers in the moment.</p><p class="cite"><a href="#ref-pwc">PwC (2026)</a></p></div>
+      <div class="card"><h3>Less busywork</h3><p>Finance entries and season-ticket renewals are automated, freeing staff for judgement calls.</p><p class="cite"><a href="#ref-deloitte">Deloitte (2026)</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="issues" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">The other side</div>
+    <h2>Issues and shortcomings</h2>
+    <p class="intro">The same tools raise hard questions about ownership, fairness and the people being measured.</p>
+    <div class="grid">
+      <div class="card"><h3>Who owns the data?</h3><p>Vendors, teams, leagues and players can all claim it, and disputes are expected to grow.</p><p class="cite"><a href="#ref-silkin">Lewis Silkin (2026)</a></p></div>
+      <div class="card"><h3>Biased results</h3><p>Outcomes can be unfair when training data does not reflect the people it is used on.</p><p class="cite"><a href="#ref-asc">Australian Sports Commission (n.d.)</a></p></div>
+      <div class="card"><h3>Monitoring stress</h3><p>Constant tracking can raise stress and anxiety for athletes.</p><p class="cite"><a href="#ref-asc">Australian Sports Commission (n.d.)</a></p></div>
+      <div class="card"><h3>Not certainties</h3><p>Predictions are only probabilities. Treating them as certain leads to bad calls.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="future">
+  <div class="wrap">
+    <div class="eyebrow">The future and outlook</div>
+    <h2>What comes next</h2>
+    <ol class="timeline">
+      <li><h3>Today</h3><p>Mostly the biggest leagues and the richest teams.</p></li>
+      <li><h3>Being tested</h3><p>AI game-day decisions (Oakland Ballers), an AI head coach (HamKam FC) and AI commentary (Australian Open).</p></li>
+      <li><h3>Next wave</h3><p>Back office first, then AI "digital twin" opponents to practise against.</p></li>
+      <li><h3>Long term</h3><p>A normal part of how every team operates.</p></li>
+    </ol>
+
+    <div class="prose">
+      <p>For now, AI in sports is mostly used by the biggest leagues and the teams with the most money, but that will likely change over the next few years. According to a 2026 report from the consulting firm Deloitte, sports organizations are moving past testing AI and starting to use it across their entire business. <a href="#ref-deloitte">Deloitte (2026)</a> expects the next wave to begin behind the scenes, in areas like finance and season ticket renewals, before moving into things like AI "digital twin" opponents that teams can practise against.</p>
+      <p>Some teams are not waiting that long. A report from PwC, another major consulting firm, points to the Oakland Ballers, a professional baseball team that let AI make most of its game day decisions, including lineups and substitutions. HamKam FC, a soccer club in Norway, tried something similar with an AI head coach, and the Australian Open is even using AI to create live commentary (<a href="#ref-pwc">PwC, 2026</a>). If experiments like these keep working, we think AI will eventually become a normal part of how every team operates, not just the biggest ones.</p>
+    </div>
+
+    <h2 id="barriers" style="margin-top:48px">Barriers to adoption</h2>
+    <div class="grid">
+      <div class="card"><h3>Scattered data</h3><p>Many organizations have data spread across systems that do not talk to each other.</p></div>
+      <div class="card"><h3>Staff training</h3><p>People need time and training before they can really use the tools.</p></div>
+      <div class="card"><h3>Rich versus poor</h3><p>Wealthier teams can afford better technology, which could give them an unfair edge.</p></div>
+    </div>
+    <div class="prose" style="margin-top:22px">
+      <p>It is also not always clear who should take the blame when an AI makes a bad call, and teams collect a lot of personal data on their players, so privacy needs to be protected. Most importantly, a big part of why people love sports is the human side, and relying too much on AI could take some of that away. This is why <a href="#ref-pwc">PwC (2026)</a> believes AI will always need human oversight.</p>
+      <p class="cite">Sources: <a href="#ref-deloitte">Deloitte (2026)</a>; <a href="#ref-pwc">PwC (2026)</a></p>
+    </div>
+    <blockquote>The future of AI in sports looks less like robots running teams and more like smarter tools that help coaches and managers make better decisions.</blockquote>
+  </div>
+</section>
+
+<section id="takeaways" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">In short</div>
+    <h2>Key takeaways</h2>
+    <ol class="takeaways">
+      <li>AI is already in the NFL, soccer and the NHL, on the field and in the front office.</li>
+      <li>Managers gain faster, better-informed decisions, but only with player trust and clear rules.</li>
+      <li>Expect AI to spread to every team as a tool that supports people, not one that replaces them.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="wrap">
+    <div class="eyebrow">Go deeper</div>
+    <h2>Further reading</h2>
+    <p class="intro">Good starting points if you want more than we could fit in a two-page report.</p>
+    <ul class="links">
+      <li><a href="https://www.pwc.com/us/en/industries/tmt/library/ai-agents-in-sports.html">PwC: AI and AI agents in sports</a>. The business case, with team examples.</li>
+      <li><a href="https://www.deloitte.com/ca/en/Industries/telecom-media-entertainment/perspectives/2026-global-sports-industry-outlook.html">Deloitte: 2026 global sports industry outlook</a>. Where the industry expects AI to go next.</li>
+      <li><a href="https://aws.amazon.com/sports/nfl/">NFL powered by AWS</a>. How Next Gen Stats and the Digital Athlete work.</li>
+      <li><a href="https://inside.fifa.com/innovation/news/offside-decisions-referee-body-cams-innovation-world-cup-2026">Inside FIFA: World Cup 2026 innovations</a>. Offside technology and referee body cams.</li>
+      <li><a href="https://www.ausport.gov.au/clearinghouse/evidence/artificial-intelligence-in-sport/risks">Australian Sports Commission: risks of AI in sport</a>. Bias, privacy and athlete wellbeing.</li>
+      <li><a href="https://www.lewissilkin.com/insights/2026/05/28/wearable-technology-in-elite-sport-legal-considerations">Lewis Silkin: wearable technology in elite sport</a>. Who owns player data.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="references" class="tint">
+  <div class="wrap refs">
+    <div class="eyebrow">Sources</div>
+    <h2>References</h2>
+    <p id="ref-aws">Amazon Web Services. (n.d.). <em>NFL powered by AWS</em>. <a href="https://aws.amazon.com/sports/nfl/">https://aws.amazon.com/sports/nfl/</a></p>
+    <p id="ref-asc">Australian Sports Commission. (n.d.). <em>Risks</em>. Clearinghouse for Sport. <a href="https://www.ausport.gov.au/clearinghouse/evidence/artificial-intelligence-in-sport/risks">https://www.ausport.gov.au/clearinghouse/evidence/artificial-intelligence-in-sport/risks</a></p>
+    <p id="ref-deloitte">Deloitte. (2026, March 30). <em>2026 global sports industry outlook</em>. <a href="https://www.deloitte.com/ca/en/Industries/telecom-media-entertainment/perspectives/2026-global-sports-industry-outlook.html">https://www.deloitte.com/ca/en/Industries/telecom-media-entertainment/perspectives/2026-global-sports-industry-outlook.html</a></p>
+    <p id="ref-dubow">Dubow, J. (2025, October 14). <em>NFL uses AI to predict injuries, aiming to keep players healthier</em>. The Associated Press. <a href="https://www.ap.org/news-highlights/spotlights/2025/nfl-uses-ai-to-predict-injuries-aiming-to-keep-players-healthier/">https://www.ap.org/news-highlights/spotlights/2025/nfl-uses-ai-to-predict-injuries-aiming-to-keep-players-healthier/</a></p>
+    <p id="ref-entin">Entin, A. (2023, June 5). <em>Opportunity Analysis gives new insight into the quality of a shot</em>. Amazon Web Services. <a href="https://aws.amazon.com/blogs/media/opportunity-analysis-gives-new-insight-into-the-quality-of-a-shot/">https://aws.amazon.com/blogs/media/opportunity-analysis-gives-new-insight-into-the-quality-of-a-shot/</a></p>
+    <p id="ref-espn">ESPN. (2025, April). <em>Premier League, FA Cup semi-automated VAR offside: All you need to know</em>. <a href="https://global.espn.com/soccer/story/_/id/44038727/premier-league-fa-cup-semi-automated-var-offside-all-need-know">https://global.espn.com/soccer/story/_/id/44038727/premier-league-fa-cup-semi-automated-var-offside-all-need-know</a></p>
+    <p id="ref-fifa">FIFA. (2026, June 3). <em>Faster offside decisions, more stable referee body cams and more analysis opportunities for teams</em>. Inside FIFA. <a href="https://inside.fifa.com/innovation/news/offside-decisions-referee-body-cams-innovation-world-cup-2026">https://inside.fifa.com/innovation/news/offside-decisions-referee-body-cams-innovation-world-cup-2026</a></p>
+    <p id="ref-heika">Heika, M. (2024, July 13). <em>Stars recognized for innovative use of analytics and artificial intelligence</em>. NHL.com. <a href="https://www.nhl.com/stars/news/dallas-stars-recognized-for-innovative-use-of-analytics-and-artificial-intelligence">https://www.nhl.com/stars/news/dallas-stars-recognized-for-innovative-use-of-analytics-and-artificial-intelligence</a></p>
+    <p id="ref-silkin">Lewis Silkin. (2026, May 28). <em>Wearable technology in elite sport: Legal considerations</em>. <a href="https://www.lewissilkin.com/insights/2026/05/28/wearable-technology-in-elite-sport-legal-considerations">https://www.lewissilkin.com/insights/2026/05/28/wearable-technology-in-elite-sport-legal-considerations</a></p>
+    <p id="ref-malloy">Malloy, G. (2026, October 4). <em>How NFL Next Gen Stats and AI are learning the running game</em>. Forbes. <a href="https://www.forbes.com/sites/giovannimalloy/2026/10/04/how-nfl-next-gen-stats-and-ai-are-learning-the-running-game/">https://www.forbes.com/sites/giovannimalloy/2026/10/04/how-nfl-next-gen-stats-and-ai-are-learning-the-running-game/</a></p>
+    <p id="ref-nfl25">National Football League. (2025). <em>Sony's Hawk-Eye Innovations selected by NFL to revolutionize line to gain measurements</em>. <a href="https://www.nfl.com/news/sony-s-hawk-eye-innovations-selected-by-nfl-to-revolutionize-line-to-gain-measurements">https://www.nfl.com/news/sony-s-hawk-eye-innovations-selected-by-nfl-to-revolutionize-line-to-gain-measurements</a></p>
+    <p id="ref-nfl26">National Football League. (2026). <em>NFL IQ introduces new AI chat experience on NFL.com</em>. <a href="https://www.nfl.com/news/nfl-iq-introduces-new-ai-chat-experience-on-nfl-com">https://www.nfl.com/news/nfl-iq-introduces-new-ai-chat-experience-on-nfl-com</a></p>
+    <p id="ref-pwc">PwC. (2026, January 22). <em>AI and AI agents in sports: The game behind the game is changing</em>. <a href="https://www.pwc.com/us/en/industries/tmt/library/ai-agents-in-sports.html">https://www.pwc.com/us/en/industries/tmt/library/ai-agents-in-sports.html</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>BUS 237 Group Project</strong> &middot; Tutorial D102 &middot; Group 4 &middot; Beedie School of Business, Simon Fraser University</p>
+    <p>Julian Jeram, Jaden Fodchuk, Gurshan Mahil, Liam Hubbard, Sepehr Mohammadjafaryvahed</p>
+  </div>
+</footer>
+</body>
+</html>
