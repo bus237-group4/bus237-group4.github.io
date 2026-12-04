@@ -33,6 +33,12 @@
   nav a { color: #fff; text-decoration: none; font: 600 14px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
   nav a:hover { color: var(--accent); }
   nav .brand { color: var(--accent); margin-right: auto; }
+  /* phones: one swipeable row instead of a nav that eats half the screen */
+  @media (max-width: 760px) {
+    nav .wrap { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 18px; }
+    nav .brand { margin-right: 0; }
+  }
+  .readout { overflow-wrap: anywhere; }
 
   /* hero: yard lines drawn with gradients */
   header.hero {
@@ -87,7 +93,21 @@
   .prose { max-width: 68ch; }
   blockquote { margin: 30px 0 0; padding: 26px 28px; background: var(--navy); color: #fff; font: 600 24px/1.35 var(--display); }
 
-  ol.takeaways { padding-left: 22px; max-width: 68ch; }
+  /* You make the call: radios + :checked reveal, no JavaScript */
+  .play { position: relative; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 24px; margin-bottom: 20px; }
+  .play p { margin: 0 0 10px; max-width: 68ch; }
+  .readout { background: var(--navy); color: #fff; padding: 14px 16px; margin: 14px 0; font: 15px/1.5 Consolas, "Courier New", monospace; }
+  .readout b { color: var(--accent); }
+  .play input { position: absolute; opacity: 0; }
+  .play label { display: inline-block; border: 2px solid var(--navy); color: var(--navy); padding: 10px 16px; margin: 4px 8px 4px 0; font: 600 16px/1.3 var(--display); cursor: pointer; }
+  .play label:hover { background: var(--tint); }
+  .play input:checked + label { background: var(--navy); color: #fff; }
+  .play input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .fb { display: none; margin-top: 14px; padding: 14px 16px; background: var(--tint); }
+  .fb p:last-child { margin-bottom: 0; }
+  .a:checked ~ .fb-a, .b:checked ~ .fb-b { display: block; }
+
+  ol.takeaways {padding-left: 22px; max-width: 68ch; }
   ol.takeaways li { margin-bottom: 10px; }
   ul.links { padding-left: 20px; }
   ul.links li { margin-bottom: 10px; }
@@ -109,6 +129,7 @@
     <a href="#benefits">Benefits</a>
     <a href="#issues">Issues</a>
     <a href="#future">Future</a>
+    <a href="#call">You make the call</a>
     <a href="#reading">Further reading</a>
     <a href="#references">References</a>
   </div>
@@ -255,7 +276,53 @@
   </div>
 </section>
 
-<section id="takeaways" class="tint">
+<section id="call" class="tint">
+  <div class="wrap">
+    <div class="eyebrow">Try it yourself</div>
+    <h2>You make the call</h2>
+    <p class="intro">Three made-up situations built on the real systems in this report. The AI gives you its reading. You are the human in charge. Pick a decision and see what the research says. The numbers are invented for illustration.</p>
+
+    <div class="play">
+      <span class="tag">SOCCER</span>
+      <h3>The tight offside</h3>
+      <p>World Cup knockout game, 88th minute. Your team scores. The tracking system sends its reading to your earpiece.</p>
+      <div class="readout">OFFSIDE CHECK &gt; attacker #9 shoulder <b>4 cm</b> past last defender at moment of kick<br>NOTE &gt; #9 did not touch the ball</div>
+      <p><strong>You are the referee. What do you do?</strong></p>
+      <input class="a" type="radio" name="p1" id="p1a"><label for="p1a">Disallow the goal. The system said offside.</label>
+      <input class="b" type="radio" name="p1" id="p1b"><label for="p1b">Check whether #9 was involved in the play.</label>
+      <div class="fb fb-a"><p><strong>Not so fast.</strong> The system only measures position. It cannot tell you whether a player in an offside position actually affected the play. That part is still a judgement call, which is why officials make the final decision (<a href="#ref-fifa">FIFA, 2026</a>; <a href="#ref-espn">ESPN, 2025</a>).</p></div>
+      <div class="fb fb-b"><p><strong>Good call.</strong> The AI answered the measuring question in seconds, something that used to take up to five minutes. You answered the judgement question. That split is exactly how the system is designed to work (<a href="#ref-fifa">FIFA, 2026</a>; <a href="#ref-espn">ESPN, 2025</a>).</p></div>
+    </div>
+
+    <div class="play">
+      <span class="tag">NFL</span>
+      <h3>The injury flag</h3>
+      <p>Thursday before a playoff game. The injury-risk system flags your star running back.</p>
+      <div class="readout">PLAYER LOAD &gt; RB #22 training load up sharply this week<br>INJURY RISK &gt; <b>elevated</b> (model estimate, not a diagnosis)</div>
+      <p><strong>You are the head coach. What do you do?</strong></p>
+      <input class="a" type="radio" name="p2" id="p2a"><label for="p2a">Bench him Sunday. The model flagged him.</label>
+      <input class="b" type="radio" name="p2" id="p2b"><label for="p2b">Lighten his practice and talk to him and the medical staff.</label>
+      <div class="fb fb-a"><p><strong>Careful.</strong> A prediction is a probability, not a certainty, and treating it as certain can lead to bad calls. Deciding over a player's head also costs trust, and without player trust these tools lose much of their value (<a href="#ref-asc">Australian Sports Commission, n.d.</a>).</p></div>
+      <div class="fb fb-b"><p><strong>That is how it is meant to be used.</strong> The NFL's Digital Athlete looks at movement and training load to find possible injury risks, so teams can make better decisions about practices and keeping players healthy (<a href="#ref-dubow">Dubow, 2025</a>). The flag starts a conversation. It does not end one.</p></div>
+    </div>
+
+    <div class="play">
+      <span class="tag">NHL</span>
+      <h3>The price jump</h3>
+      <p>Saturday rivalry game, tickets selling fast. The pricing system sends a recommendation.</p>
+      <div class="readout">DEMAND &gt; high, resale prices above face value<br>RECOMMENDATION &gt; raise remaining seats <b>+18%</b></div>
+      <p><strong>You are the ticketing manager. What do you do?</strong></p>
+      <input class="a" type="radio" name="p3" id="p3a"><label for="p3a">Let the system change prices on its own.</label>
+      <input class="b" type="radio" name="p3" id="p3b"><label for="p3b">Review it, then approve what fits our fans.</label>
+      <div class="fb fb-a"><p><strong>Fast, but risky.</strong> The model reads availability and market prices. It does not read how loyal fans will feel on Monday. Someone still has to answer for the decision, and it is not always clear who takes the blame when an AI makes a bad call (<a href="#ref-pwc">PwC, 2026</a>).</p></div>
+      <div class="fb fb-b"><p><strong>That is the Dallas Stars approach.</strong> Their system analyzes ticket availability and market prices to <em>recommend</em> adjustments, and it made implementing pricing decisions five times faster (<a href="#ref-heika">Heika, 2024</a>). You still decide. You just decide sooner.</p></div>
+    </div>
+
+    <p class="intro" style="margin:26px 0 0"><strong>Notice the pattern?</strong> In all three, the AI did the measuring and the person did the judging. That is the main point of our report: smarter tools, not robots running teams.</p>
+  </div>
+</section>
+
+<section id="takeaways">
   <div class="wrap">
     <div class="eyebrow">In short</div>
     <h2>Key takeaways</h2>
@@ -267,7 +334,7 @@
   </div>
 </section>
 
-<section id="reading">
+<section id="reading" class="tint">
   <div class="wrap">
     <div class="eyebrow">Go deeper</div>
     <h2>Further reading</h2>
@@ -283,7 +350,7 @@
   </div>
 </section>
 
-<section id="references" class="tint">
+<section id="references">
   <div class="wrap refs">
     <div class="eyebrow">Sources</div>
     <h2>References</h2>
